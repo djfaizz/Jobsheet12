@@ -4,28 +4,39 @@ import java.util.Scanner;
 
 public class HitungBalok06 {
 
+    static int hitungLuas(int pjg, int lb) {
+        return pjg * lb;
+    }
+
+    static int hitungVolume(int tinggi, int a, int b) {
+        int volume = hitungLuas(a, b) * tinggi;
+        return volume;
+    }
+
+    static int hitungLuasPermukaanBalok(int p, int l, int t) {
+        return 2 * (p * l + p * t + l * t);
+    }
+
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
 
-        int p, l, t, luas, volume;
-
         System.out.print("Masukkan panjang: ");
-        p = input.nextInt();
+        int p = input.nextInt();
 
         System.out.print("Masukkan lebar: ");
-        l = input.nextInt();
+        int l = input.nextInt();
 
         System.out.print("Masukkan tinggi: ");
-        t = input.nextInt();
+        int t = input.nextInt();
 
-        luas = p * l;
+        int luas = hitungLuas(p, l);
+        int volume = hitungVolume(t, p, l);
+        int luasPermukaan = hitungLuasPermukaanBalok(p, l, t);
+
         System.out.println("Luas persegi panjang adalah " + luas);
-
-        volume = p * l * t;
         System.out.println("Volume balok adalah " + volume);
+        System.out.println("Luas permukaan balok adalah " + luasPermukaan);
 
         input.close();
     }
 }
-
-
