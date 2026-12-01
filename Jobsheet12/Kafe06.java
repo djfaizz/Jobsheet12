@@ -23,6 +23,10 @@ public class Kafe06 {
 
     public static int hitungTotalHarga06 (int pilihanMenu, int banyakItem) {
         int [] hargaItems = {15000, 20000, 22000, 12000, 10000, 18000};
+        if (pilihanMenu < 1 || pilihanMenu > hargaItems.length) {
+            System.out.println("Pilihan menu tidak valid.");
+            return 0;
+        }
 
         int hargaTotal = hargaItems[pilihanMenu - 1] * banyakItem;
         return hargaTotal;
@@ -32,13 +36,16 @@ public class Kafe06 {
         Scanner sc = new Scanner(System.in);
         Menu("Andi", true);
 
-        System.out.print("Masukkan nomor menu yang ingin anda pesan: ");
-        int pilihanMenu = sc.nextInt();
-        System.out.print("Masukkan jumlah item yang ingin dipesan: ");
-        int banyakItem = sc.nextInt();
-
-        int totalBayar = hitungTotalHarga06(pilihanMenu, banyakItem);
-
-        System.out.println("Total harga untuk pesanan Anda: Rp " + totalBayar);
+        System.out.print("Jumlah jenis menu yang ingin anda pesan: ");
+        int n = sc.nextInt();
+        int total = 0;
+        for (int i = 0; i < n; i++) {
+            System.out.print("Masukkan nomor menu yang ingin anda pesan: ");
+            int pilihanMenu = sc.nextInt();
+            System.out.print("Masukkan jumlah item yang ingin dipesan: ");
+            int banyakItem = sc.nextInt();
+            total += hitungTotalHarga06(pilihanMenu, banyakItem);
+        }
+        System.out.println("Total harga untuk pesanan Anda: Rp " + total);
     }
 }
