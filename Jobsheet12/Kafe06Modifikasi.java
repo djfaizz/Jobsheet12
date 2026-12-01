@@ -1,4 +1,6 @@
-public class Kafe06 {
+package Jobsheet12;
+
+public class Kafe06Modifikasi {
 
     public static void Menu() {
         System.out.println("===== MENU RESTO KAFE =====");
@@ -12,7 +14,14 @@ public class Kafe06 {
         System.out.println("Silakan pilih menu yang Anda inginkan.");
     }
 
+    public static int jumlahMenu() {
+    return 6;
+}
+
     public static void main(String[] args) {
         Menu();
+        System.out.println("Jumlah menu yang tersedia: " + jumlahMenu());
     }
+
+    
 }
